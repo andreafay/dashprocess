@@ -10,6 +10,8 @@ import {
   STATUSES,
   THEMES,
   type Account,
+  type Remember,
+  type Startup,
   type Filters,
   type Process,
   type ProcessInput,
@@ -485,4 +487,33 @@ export function setAccount(account: Account | null): void {
   db.prepare(
     "INSERT INTO settings (key, value) VALUES ('account', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
   ).run(JSON.stringify(account))
+}
+
+/** null when nothing is remembered (the 'none' value, or no row at all). */
+export function getRemember(): Remember {
+  const row = getDb().prepare("SELECT value FROM settings WHERE key = 'remember'").get() as
+    | { value: string }
+    | undefined
+  return row?.value === 'google' || row?.value === 'guest' ? row.value : null
+}
+
+export function setRemember(remember: Remember): void {
+  const value = remember === 'google' || remember === 'guest' ? remember : 'none'
+  getDb()
+    .prepare("INSERT INTO settings (key, value) VALUES ('remember', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value")
+    .run(value)
+}
+
+/**
+ * Runs once at launch. A Google sign-in without "Remember me" lasts one session, so it is cleared
+ * here. Someone already signed in before the startup screen existed stays signed in.
+ */
+export function resolveStartup(): Startup {
+  const db = getDb()
+  const hasChoice = !!db.prepare("SELECT 1 FROM settings WHERE key = 'remember'").get()
+  if (!hasChoice && getAccount()) setRemember('google')
+  const remember = getRemember()
+  if (remember !== 'google' && getAccount()) setAccount(null)
+  const skip = remember === 'guest' || (remember === 'google' && getAccount() !== null)
+  return { skip, remember }
 }

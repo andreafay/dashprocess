@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from 'react'
+import { StartupScreen } from './components/StartupScreen'
 import { AlertCircle, Columns3, Plus, Search, Settings, X } from 'lucide-react'
 import { StatsBar } from './components/StatsBar'
 import { Board } from './components/Board'
@@ -32,6 +33,7 @@ export default function App() {
   const showStats = useStore((s) => s.showStats)
   const account = useStore((s) => s.account)
   const partOfDay = usePartOfDay()
+  const entered = useStore((s) => s.entered)
 
   useEffect(() => {
     load()
@@ -46,6 +48,9 @@ export default function App() {
   const narrowed =
     search.trim() !== '' ||
     activeFilterCount(effectiveFilters({ filters, filtersSidebar, showEnded })) > 0
+
+  // The startup window shows only the sign-in panel (errors appear inside it).
+  if (!entered) return <StartupScreen />
 
   return (
     <div className="flex h-full flex-col">

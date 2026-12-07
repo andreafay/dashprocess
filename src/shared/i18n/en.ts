@@ -67,6 +67,14 @@ export const en = {
     european: 'European'
   },
 
+  startup: {
+    tagline: 'Track your hiring processes in one place.',
+    or: 'or',
+    guest: 'Continue as guest',
+    remember: 'Remember me',
+    privacy: 'Your data stays on this computer.'
+  },
+
   view: {
     edit: 'Edit',
     noNotes: 'No notes yet.',

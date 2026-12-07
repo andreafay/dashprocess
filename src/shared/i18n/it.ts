@@ -65,6 +65,14 @@ export const it: Messages = {
     european: 'Europea'
   },
 
+  startup: {
+    tagline: 'Tutti i tuoi processi di selezione in un unico posto.',
+    or: 'oppure',
+    guest: 'Continua come ospite',
+    remember: 'Ricordami',
+    privacy: 'I tuoi dati restano su questo computer.'
+  },
+
   view: {
     edit: 'Modifica',
     noNotes: 'Ancora nessuna nota.',

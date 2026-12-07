@@ -21,7 +21,13 @@ const api: Api = {
     initialAccount: ipcRenderer.sendSync('auth:getAccountSync'),
     signIn: () => ipcRenderer.invoke('auth:signIn'),
     cancelSignIn: () => ipcRenderer.invoke('auth:cancelSignIn'),
-    signOut: () => ipcRenderer.invoke('auth:signOut')
+    signOut: () => ipcRenderer.invoke('auth:signOut'),
+    initialStartup: ipcRenderer.sendSync('auth:getStartupSync'),
+    setRemember: (remember) => ipcRenderer.invoke('auth:setRemember', remember)
+  },
+  ui: {
+    finishStartup: () => ipcRenderer.send('ui:finishStartup'),
+    showStartup: () => ipcRenderer.send('ui:showStartup')
   },
   settings: {
     initialTheme: ipcRenderer.sendSync('settings:getThemeSync'),

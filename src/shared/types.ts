@@ -99,6 +99,15 @@ export interface Account {
   picture: string
 }
 
+/** What "Remember me" saved on the startup screen: skip it next time as this, or show it again. */
+export type Remember = 'google' | 'guest' | null
+
+export interface Startup {
+  /** True when the startup screen can be skipped because a remembered choice still applies. */
+  skip: boolean
+  remember: Remember
+}
+
 export interface Api {
   stages: {
     list(): Promise<Stage[]>
@@ -126,6 +135,15 @@ export interface Api {
     signIn(): Promise<Account>
     cancelSignIn(): Promise<void>
     signOut(): Promise<void>
+    /** Decided once at launch, before the window opens. */
+    initialStartup: Startup
+    setRemember(remember: Remember): Promise<void>
+  }
+  ui: {
+    /** From the startup window: open the dashboard and close the startup window. */
+    finishStartup(): void
+    /** From the dashboard (after signing out): open the startup window and close the dashboard. */
+    showStartup(): void
   }
   settings: {
     /** Saved theme, read synchronously when the window loads so the first paint is right. */

@@ -1,5 +1,5 @@
 import { ipcMain, nativeTheme } from 'electron'
-import type { Filters, StagePreset, Theme } from '@shared/types'
+import type { Filters, Remember, StagePreset, Theme } from '@shared/types'
 import type { Language } from '@shared/i18n'
 import * as repo from './repo'
 import { cancelSignIn, signIn } from './auth'
@@ -29,7 +29,11 @@ export function registerIpc(): void {
   })
   ipcMain.handle('auth:signIn', () => signIn())
   ipcMain.handle('auth:cancelSignIn', () => cancelSignIn())
-  ipcMain.handle('auth:signOut', () => repo.setAccount(null))
+  ipcMain.handle('auth:signOut', () => {
+    repo.setAccount(null)
+    repo.setRemember(null)
+  })
+  ipcMain.handle('auth:setRemember', (_e, remember: Remember) => repo.setRemember(remember))
 
   ipcMain.handle('settings:getTheme', () => repo.getTheme())
   ipcMain.on('settings:getThemeSync', (e) => {

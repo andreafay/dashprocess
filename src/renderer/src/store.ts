@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import {
   NO_FILTERS,
   type Account,
+  type Remember,
   type Filters,
   type Process,
   type ProcessInput,
@@ -39,6 +40,10 @@ interface State {
   showStats: boolean
   account: Account | null
   signingIn: boolean
+  /** False in the startup window, which shows only the sign-in panel. */
+  entered: boolean
+  /** What "Remember me" saved, so a later sign-in from Settings can keep it. */
+  remember: Remember
   filters: Filters
 
   load(): Promise<void>
@@ -50,7 +55,10 @@ interface State {
   setFiltersSidebar(on: boolean): void
   setShowEnded(on: boolean): void
   setShowStats(on: boolean): void
-  signIn(): Promise<void>
+  /** Resolves true when the user is signed in. */
+  signIn(): Promise<boolean>
+  /** Leaves the startup screen as a Google user or a guest, remembering the choice if asked. */
+  enter(as: 'google' | 'guest', remember: boolean): void
   cancelSignIn(): void
   signOut(): void
   setFilter<K extends keyof Filters>(key: K, value: Filters[K]): void
@@ -132,6 +140,8 @@ export const useStore = create<State>((set, get) => {
     // `?.` guards against a preload from before sign-in existed (a stale `npm run dev`).
     account: window.api.auth?.initialAccount ?? null,
     signingIn: false,
+    entered: location.hash !== '#startup',
+    remember: window.api.auth?.initialStartup?.remember ?? null,
     // `??` guards against a preload from before filters were saved (a stale `npm run dev`).
     filters: window.api.settings.initialFilters ?? NO_FILTERS,
 
@@ -152,26 +162,46 @@ export const useStore = create<State>((set, get) => {
       save(() => window.api.settings.setLanguage(language))
     },
     signIn: async () => {
-      if (get().signingIn) return
+      if (get().signingIn) return false
       cancelled = false
       set({ signingIn: true })
       try {
         const account = await window.api.auth.signIn()
         set({ account })
+        // A remembered guest who signs in from Settings stays remembered, now as that account.
+        if (get().remember === 'guest') {
+          set({ remember: 'google' })
+          save(() => window.api.auth.setRemember('google'))
+        }
+        return true
       } catch (err) {
         // Cancelling from the app isn't an error worth a toast.
         if (!cancelled) get().showError(err)
+        return false
       } finally {
         set({ signingIn: false })
       }
+    },
+    enter: (as, remember) => {
+      const choice: Remember = remember ? as : null
+      set({ remember: choice })
+      // Save the choice first, then let the main process swap to the dashboard window.
+      window.api.auth
+        .setRemember(choice)
+        .catch(() => {})
+        .finally(() => window.api.ui.finishStartup())
     },
     cancelSignIn: () => {
       cancelled = true
       window.api.auth.cancelSignIn().catch(() => {})
     },
+    // Signing out forgets "Remember me" and goes back to the startup screen.
     signOut: () => {
-      set({ account: null })
-      save(() => window.api.auth.signOut())
+      set({ account: null, remember: null, settingsOpen: false })
+      window.api.auth
+        .signOut()
+        .catch(() => {})
+        .finally(() => window.api.ui.showStartup())
     },
     setShowStats: (on) => {
       set({ showStats: on })
