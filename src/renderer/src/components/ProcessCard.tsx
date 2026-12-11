@@ -67,7 +67,10 @@ export function ProcessCard({ process: p, overlay, placeholder }: Props) {
             {p.status === 'rejected' && <Badge tone="rose">{t.status.rejected}</Badge>}
             {p.status === 'withdrawn' && <Badge>{t.status.withdrawn}</Badge>}
           </div>
-          <p className="truncate text-[12.5px] leading-5 text-muted">{p.role}</p>
+          <p className="truncate text-[12.5px] leading-5 text-muted">
+            {p.role}
+            {p.agency && <span className="text-subtle"> · {t.card.via(p.agency)}</span>}
+          </p>
         </div>
       </div>
 

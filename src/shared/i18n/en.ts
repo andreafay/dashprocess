@@ -32,7 +32,7 @@ export const en = {
   stats: {
     active: 'Active processes',
     atStage: (stage: string) => `At ${stage}`,
-    startedRecently: 'Started in last 30 days',
+    startedRecently: 'Processes started in last 30 days',
     ended: 'Ended',
     showList: 'Show the list'
   },
@@ -41,7 +41,7 @@ export const en = {
     titles: {
       active: 'Active processes',
       offer: (stage: string) => `At ${stage}`,
-      recent: 'Started in the last 30 days',
+      recent: 'Processes started in the last 30 days',
       ended: 'Ended processes'
     },
     count: (n: number) => (n === 1 ? '1 process' : `${n} processes`),
@@ -85,9 +85,10 @@ export const en = {
   card: {
     hasNotes: 'Has notes',
     endReason: (reason: string) => `Feedback: ${reason}`,
+    via: (agency: string) => `via ${agency}`,
     openJobAd: 'Open job ad',
     openJobAdTitle: (url: string) => `Open job ad: ${url}`,
-    started: (date: string) => `Started ${date}`
+    started: (date: string) => `Process started ${date}`
   },
 
   /** Short time since a date, shown on cards. */
@@ -168,7 +169,7 @@ export const en = {
     b2b: 'B2B',
     companyType: 'Company type',
     region: 'Region',
-    startDate: 'Start date',
+    startDate: 'Process started',
     pay: 'Pay',
     min: 'Min',
     max: 'Max',
@@ -182,6 +183,8 @@ export const en = {
     rejectionPlaceholder: 'What did they say? Anything to improve next time…',
     withdrawReason: 'Reason for withdrawing',
     withdrawPlaceholder: 'Why did you step out? Pay, role, company…',
+    agency: 'Hired through',
+    agencyPlaceholder: 'Recruitment agency, if any',
     delete: 'Delete',
     confirmDelete: 'Confirm delete',
     save: 'Save changes',
@@ -244,7 +247,7 @@ export const en = {
     invalid: (field: string) => `Invalid ${field}`,
     jobUrl: 'Job ad link must be a web address',
     payRange: 'Minimum pay can’t be higher than maximum pay',
-    startDate: 'Invalid start date',
+    startDate: 'Invalid process start date',
     chooseStage: 'Choose a stage',
     processNotFound: (id: number) => `Process ${id} not found`,
     stageNotFound: (id: number) => `Stage ${id} not found`,

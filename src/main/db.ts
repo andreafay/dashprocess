@@ -93,6 +93,10 @@ const MIGRATIONS: ((db: DatabaseSync) => void)[] = [
   (db) => {
     // Optional rejection feedback or reason for withdrawing, for ended processes.
     db.exec("ALTER TABLE processes ADD COLUMN end_reason TEXT NOT NULL DEFAULT ''")
+  },
+  (db) => {
+    // The recruitment agency the contract would be with, when the work is for one of its clients.
+    db.exec("ALTER TABLE processes ADD COLUMN agency TEXT NOT NULL DEFAULT ''")
   }
 ]
 

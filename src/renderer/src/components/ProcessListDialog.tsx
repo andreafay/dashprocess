@@ -84,6 +84,7 @@ export function ProcessListDialog() {
                       {p.role}
                       {stage &&
                         ` · ${ended ? t.processList.lastStage(stageLabel(stage)) : stageLabel(stage)}`}
+                      {p.agency && ` · ${t.card.via(p.agency)}`}
                     </div>
                     {ended && p.endReason && (
                       <p className="mt-1 line-clamp-2 text-[12.5px] text-subtle italic">

@@ -80,6 +80,8 @@ export interface ProcessInput {
   jobUrl: string
   /** Rejection feedback or reason for withdrawing; '' when none. Kept if the status goes back to active. */
   endReason: string
+  /** The recruitment agency the contract would be with; '' when hiring directly. `company` is the end client. */
+  agency: string
 }
 
 export interface Process extends ProcessInput {

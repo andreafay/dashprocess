@@ -30,7 +30,7 @@ export const it: Messages = {
   stats: {
     active: 'Processi attivi',
     atStage: (stage) => `In ${stage}`,
-    startedRecently: 'Iniziati negli ultimi 30 giorni',
+    startedRecently: 'Selezioni iniziate negli ultimi 30 giorni',
     ended: 'Conclusi',
     showList: 'Mostra l’elenco'
   },
@@ -39,7 +39,7 @@ export const it: Messages = {
     titles: {
       active: 'Processi attivi',
       offer: (stage) => `In ${stage}`,
-      recent: 'Iniziati negli ultimi 30 giorni',
+      recent: 'Selezioni iniziate negli ultimi 30 giorni',
       ended: 'Processi conclusi'
     },
     count: (n) => (n === 1 ? '1 processo' : `${n} processi`),
@@ -83,9 +83,10 @@ export const it: Messages = {
   card: {
     hasNotes: 'Ha delle note',
     endReason: (reason) => `Feedback: ${reason}`,
+    via: (agency) => `tramite ${agency}`,
     openJobAd: 'Apri annuncio',
     openJobAdTitle: (url) => `Apri annuncio: ${url}`,
-    started: (date) => `Iniziato il ${date}`
+    started: (date) => `Selezione iniziata il ${date}`
   },
 
   since: {
@@ -166,7 +167,7 @@ export const it: Messages = {
     b2b: 'B2B',
     companyType: 'Tipo di azienda',
     region: 'Area',
-    startDate: 'Data di inizio',
+    startDate: 'Inizio selezione',
     pay: 'Retribuzione',
     min: 'Min',
     max: 'Max',
@@ -180,6 +181,8 @@ export const it: Messages = {
     rejectionPlaceholder: 'Cosa ti hanno detto? Cosa migliorare la prossima volta…',
     withdrawReason: 'Motivo del ritiro',
     withdrawPlaceholder: 'Perché ti sei ritirato? Retribuzione, ruolo, azienda…',
+    agency: 'Tramite agenzia',
+    agencyPlaceholder: 'Agenzia di selezione, se presente',
     delete: 'Elimina',
     confirmDelete: 'Conferma eliminazione',
     save: 'Salva modifiche',
@@ -241,7 +244,7 @@ export const it: Messages = {
     invalid: (field) => `Valore non valido: ${field}`,
     jobUrl: 'Il link all’annuncio deve essere un indirizzo web',
     payRange: 'La retribuzione minima non può superare la massima',
-    startDate: 'Data di inizio non valida',
+    startDate: 'Data di inizio selezione non valida',
     chooseStage: 'Scegli una fase',
     processNotFound: (id) => `Processo ${id} non trovato`,
     stageNotFound: (id) => `Fase ${id} non trovata`,

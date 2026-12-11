@@ -68,7 +68,8 @@ export function ProcessDialog() {
         payPeriod: 'year',
         notes: '',
         jobUrl: '',
-        endReason: ''
+        endReason: '',
+        agency: ''
       })
     }
     // Only when the dialog target changes, not on every store update.
@@ -205,6 +206,14 @@ export function ProcessDialog() {
         )}
 
         <Section title={t.form.details}>
+          <Field label={t.form.agency} htmlFor="agency">
+            <Input
+              id="agency"
+              value={form.agency}
+              onChange={(e) => set({ agency: e.target.value })}
+              placeholder={t.form.agencyPlaceholder}
+            />
+          </Field>
           <div className="grid grid-cols-2 gap-3">
             <ToggleCard id="remote" label={t.form.remote} checked={form.remote} onChange={(remote) => set({ remote })} />
             <ToggleCard id="b2b" label={t.form.b2b} checked={form.b2b} onChange={(b2b) => set({ b2b })} />

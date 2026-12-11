@@ -340,6 +340,7 @@ export function matchesSearch(p: Process, search: string): boolean {
     p.role,
     p.notes,
     p.endReason,
+    p.agency,
     p.status,
     ...Object.values(MESSAGES).flatMap((m) => [
       m.status[p.status],

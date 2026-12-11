@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Banknote, CalendarDays, ExternalLink, Pencil, StickyNote } from 'lucide-react'
+import { Banknote, Building2, CalendarDays, ExternalLink, Pencil, StickyNote } from 'lucide-react'
 import { Dialog } from './ui/dialog'
 import { Button } from './ui/button'
 import { Badge } from './ui/badge'
@@ -76,6 +76,12 @@ export function ProcessView() {
               <span className="inline-flex h-6 items-center gap-1.5 rounded-full border border-border bg-surface-2 px-2.5 text-[12px] font-medium text-fg">
                 <span className="size-2 rounded-full" style={{ background: stageDot(stages, stage.id) }} />
                 {stageLabel(stage)}
+              </span>
+            )}
+            {p.agency && (
+              <span className="inline-flex h-6 items-center gap-1.5 rounded-full border border-border px-2.5 text-[12px] font-medium text-muted">
+                <Building2 className="size-3.5" />
+                {t.card.via(p.agency)}
               </span>
             )}
             {p.status === 'active' && <Badge tone="green">{t.status.active}</Badge>}
